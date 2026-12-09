@@ -1,5 +1,5 @@
 function Home() {
-  return <h1>Home</h1>;
+  return <h1 className="text-3xl font-bold tracking-tight">Home</h1>;
 }
 
 export default Home;

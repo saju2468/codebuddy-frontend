@@ -1,10 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
-import userReducer from "./userSlice";
-
+import userReducer from "../utils/userSlice.jsx"
 
 const appStore = configureStore({
   reducer: {
-    user : userReducer,
+    user: userReducer,
   },
 });
 

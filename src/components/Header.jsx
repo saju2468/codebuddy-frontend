@@ -1,172 +1,107 @@
-import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
-import Navbar from './Navbar';
-import UserMenu from './UserMenu';
+import { ChevronDown, Code2, LogOut, User } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const navItems = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
 
 function Header() {
   const user = useSelector((store) => store.user);
 
   return (
-    <AppBar
-      position="sticky"
-      elevation={0}
-      sx={{
-        bgcolor: '#f4f4ed',
-        color: '#111111',
-        borderBottom: '1px solid rgba(17, 17, 17, 0.08)',
-      }}
-    >
-      <Container maxWidth="lg">
-        <Toolbar
-          disableGutters
-          sx={{
-            minHeight: 72,
-            justifyContent: 'space-between',
-            gap: 2,
-          }}
+    <header className="border-b border-border bg-background">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
-          {/* Left: Logo */}
-          <Box
-            component={Link}
-            to="/"
-            sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 1.25,
-              color: '#111111',
-              textDecoration: 'none',
-            }}
-          >
-            <Box
-              sx={{
-                width: 32,
-                height: 32,
-                bgcolor: '#111111',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
+          <Code2 className="size-5" />
+          <span>CodeBuddy</span>
+        </Link>
+
+        <nav className="flex items-center gap-1">
+          {navItems.map((item) => (
+            <Button key={item.to} variant="ghost" asChild>
+              <NavLink
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) =>
+                  isActive ? "bg-muted font-medium" : "text-muted-foreground"
+                }
               >
-                {/* Left bracket [ */}
-                <path
-                  d="M7 4H4V16H7"
-                  stroke="#d6f542"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                />
-                {/* Center + */}
-                <path
-                  d="M10 6.5V13.5M6.5 10H13.5"
-                  stroke="#d6f542"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                />
-                {/* Right bracket ] */}
-                <path
-                  d="M13 4H16V16H13"
-                  stroke="#d6f542"
-                  strokeWidth="2"
-                  strokeLinecap="square"
-                />
-              </svg>
-            </Box>
+                {item.label}
+              </NavLink>
+            </Button>
+          ))}
 
-            <Box sx={{ display: 'inline-flex', alignItems: 'baseline', gap: 0.6 }}>
-              <Typography
-                component="span"
-                sx={{
-                  fontSize: '1.35rem',
-                  fontWeight: 800,
-                  letterSpacing: '-0.03em',
-                  lineHeight: 1,
-                }}
-              >
-                codebuddy
-              </Typography>
-              <Box
-                component="span"
-                sx={{
-                  width: 5,
-                  height: 5,
-                  bgcolor: '#7d7d77',
-                  display: 'inline-block',
-                }}
-              />
-            </Box>
-          </Box>
+          <Button asChild className="ml-2">
+            <Link to="/login">Login</Link>
+          </Button>
 
-          {/* Center: Navigation */}
-          <Navbar />
-
-          {/* Right: Auth / CTA actions or logged-in user avatar */}
-          <Box
-            sx={{
-              display: { xs: 'none', md: 'flex' },
-              alignItems: 'center',
-              gap: 2.5,
-            }}
-          >
-            {user ? (
-              <UserMenu user={user} />
-            ) : (
-              <>
+          {user && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
                 <Button
-                  component={Link}
-                  to="/login"
-                  disableRipple
-                  sx={{
-                    color: '#111111',
-                    textTransform: 'none',
-                    fontSize: '0.92rem',
-                    fontWeight: 500,
-                    px: 1,
-                    '&:hover': {
-                      bgcolor: 'transparent',
-                      textDecoration: 'underline',
-                      textUnderlineOffset: '5px',
-                    },
-                  }}
+                  variant="ghost"
+                  className="ml-2 flex items-center gap-2 px-2"
                 >
-                  Log in
+                  {user?.photoURL ? (
+                    <img
+                      className="size-8 rounded-full object-cover"
+                      src={user.photoURL}
+                      alt={user?.firstName || "User"}
+                    />
+                  ) : (
+                    <span className="flex size-8 items-center justify-center rounded-full bg-muted text-xs font-medium">
+                      {user?.firstName?.[0]?.toUpperCase() || (
+                        <User className="size-4" />
+                      )}
+                    </span>
+                  )}
+                  <span className="text-sm font-medium">
+                    Welcome, {user?.firstName}
+                  </span>
+                  <ChevronDown className="size-4 text-muted-foreground" />
                 </Button>
+              </DropdownMenuTrigger>
 
-                <Button
-                  component={Link}
-                  to="/join"
-                  disableElevation
-                  sx={{
-                    bgcolor: '#d6f542',
-                    color: '#111111',
-                    border: '1px solid #111111',
-                    borderRadius: 0,
-                    textTransform: 'none',
-                    fontSize: '0.92rem',
-                    fontWeight: 500,
-                    px: 3,
-                    py: 1.15,
-                    lineHeight: 1.2,
-                    '&:hover': {
-                      bgcolor: '#c9ea2f',
-                    },
-                  }}
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuLabel>
+                  {user?.firstName
+                    ? `${user.firstName} ${user?.lastName || ""}`.trim()
+                    : "My Account"}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="cursor-pointer">
+                  <User />
+                  <span>Profile</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  className="cursor-pointer"
                 >
-                  Join the club ↗
-                </Button>
-              </>
-            )}
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+                  <LogOut />
+                  <span>Logout</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </nav>
+      </div>
+    </header>
   );
 }
 
