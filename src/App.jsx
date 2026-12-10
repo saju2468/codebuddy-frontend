@@ -1,25 +1,24 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Header from "@/components/Header";
+import { Provider } from "react-redux";
+import Body from "@/components/Body";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import Login from "@/pages/Login";
-import { Provider } from "react-redux";
 import appStore from "./utils/appStore";
 
 function App() {
   return (
     <Provider store={appStore}>
       <BrowserRouter>
-        <Header />
-        <main className="mx-auto max-w-5xl p-6">
-          <Routes>
-            <Route path="/" element={<Home />} />
+        <Routes>
+          <Route path="/" element={<Body />}>
+            <Route index element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
-          </Routes>
-        </main>
+          </Route>
+        </Routes>
       </BrowserRouter>
     </Provider>
   );

@@ -23,10 +23,7 @@ function Header() {
   return (
     <header className="border-b border-border bg-background">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-lg font-semibold tracking-tight"
-        >
+        <Link to="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
           <Code2 className="size-5" />
           <span>CodeBuddy</span>
         </Link>
@@ -46,17 +43,14 @@ function Header() {
             </Button>
           ))}
 
-          <Button asChild className="ml-2">
-            <Link to="/login">Login</Link>
-          </Button>
-
-          {user && (
+          {!user ? (
+            <Button asChild className="ml-2">
+              <Link to="/login">Login</Link>
+            </Button>
+          ) : (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="ml-2 flex items-center gap-2 px-2"
-                >
+                <Button variant="ghost" className="ml-2 flex items-center gap-2 px-2">
                   {user?.photoURL ? (
                     <img
                       className="size-8 rounded-full object-cover"
@@ -65,14 +59,10 @@ function Header() {
                     />
                   ) : (
                     <span className="flex size-8 items-center justify-center rounded-full bg-muted text-xs font-medium">
-                      {user?.firstName?.[0]?.toUpperCase() || (
-                        <User className="size-4" />
-                      )}
+                      {user?.firstName?.[0]?.toUpperCase() || <User className="size-4" />}
                     </span>
                   )}
-                  <span className="text-sm font-medium">
-                    Welcome, {user?.firstName}
-                  </span>
+                  <span className="text-sm font-medium">Welcome, {user?.firstName}</span>
                   <ChevronDown className="size-4 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
@@ -89,10 +79,7 @@ function Header() {
                   <span>Profile</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  variant="destructive"
-                  className="cursor-pointer"
-                >
+                <DropdownMenuItem variant="destructive" className="cursor-pointer">
                   <LogOut />
                   <span>Logout</span>
                 </DropdownMenuItem>
