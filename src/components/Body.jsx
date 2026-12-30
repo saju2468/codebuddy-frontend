@@ -5,11 +5,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "@/utils/userSlice";
 import { useEffect } from "react";
 import axios from "axios";
+import { addFeed } from "@/utils/feedSlice";
 
 function Body() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userData = useSelector((store) => store.user);
+  const feed = useSelector((store) => store.feed);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -19,7 +21,7 @@ function Body() {
         });
         dispatch(addUser(res.data));
       } catch (err) {
-        if (err.status === 401) {
+        if (err.response?.status === 401 || err.status === 401) {
           navigate("/login");
         }
         console.log(err);
@@ -30,6 +32,24 @@ function Body() {
       fetchUser();
     }
   }, [dispatch, navigate, userData]);
+
+  useEffect(() => {
+    const fetchFeed = async () => {
+      if (!userData || feed) return;
+      try {
+        const res = await axios.get(BASE_URL + "/feed", {
+          withCredentials: true,
+        });
+
+        dispatch(addFeed(res.data));
+        // console.log("feed:", res.data);
+      } catch (err) {
+        console.log(err);
+      }
+    };
+
+    fetchFeed();
+  }, [dispatch, feed, userData]);
 
   return (
     <>

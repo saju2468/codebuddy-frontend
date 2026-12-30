@@ -12,12 +12,13 @@ import { BASE_URL } from "@/utils/constants";
 function Login() {
   const [email, setEmail] = useState("ammu@gmail.com");
   const [password, setPassword] = useState("Ammu@123");
+  const [error, setError] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const user = useSelector((store) => store.user);
 
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/profile" replace />;
   }
 
   const handleLogin = async (e) => {
@@ -33,9 +34,9 @@ function Login() {
       );
       console.log("login success:", response.data);
       dispatch(addUser(response.data));
-      navigate("/");
+      navigate("/profile");
     } catch (err) {
-      console.log("Error while logging in", err);
+      setError(err?.response?.data || "something went wrong !!");
     }
   };
 
@@ -70,6 +71,7 @@ function Login() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
+              <p className="text-red-500">{error}</p>
             </div>
             <Button type="submit" className="w-full">
               Login
