@@ -41,7 +41,7 @@ function Body() {
           withCredentials: true,
         });
 
-        dispatch(addFeed(res.data));
+        dispatch(addFeed(res.data?.data ?? res.data));
         // console.log("feed:", res.data);
       } catch (err) {
         console.log(err);
@@ -52,12 +52,12 @@ function Body() {
   }, [dispatch, feed, userData]);
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="mx-auto max-w-5xl p-6">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <Outlet />
       </main>
-    </>
+    </div>
   );
 }
 

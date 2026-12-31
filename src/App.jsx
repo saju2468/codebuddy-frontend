@@ -9,6 +9,7 @@ import Profile from "@/pages/Profile";
 import appStore from "./utils/appStore";
 import EditProfile from "./components/EditProfile";
 import Connection from "./pages/Connection";
+import Requests from "./pages/Requests";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit-profile" element={<EditProfile />} />
             <Route path="/connections" element={<Connection />} />
+            <Route path="/requests" element={<Requests />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -7,7 +7,7 @@ import { addUser } from "@/utils/userSlice";
 import UserCard from "@/components/userCard";
 
 const inputClassName =
-  "w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-xs transition outline-none placeholder:text-muted-foreground focus:border-ring focus:ring-3 focus:ring-ring/20";
+  "w-full rounded-lg border border-zinc-800 bg-zinc-900/80 px-3.5 py-2.5 text-sm text-zinc-100 shadow-xs transition outline-none placeholder:text-zinc-500 focus:border-red-500 focus:ring-3 focus:ring-red-500/20";
 
 const EditProfileForm = ({ user }) => {
   const dispatch = useDispatch();
@@ -76,12 +76,15 @@ const EditProfileForm = ({ user }) => {
 
   return (
     <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 lg:grid-cols-12">
-      <div className="profile_edit rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:col-span-7">
-        <div className="mb-6 border-b border-border pb-4">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+      <div className="profile_edit rounded-2xl border border-red-500/20 bg-zinc-950/90 p-6 shadow-[0_0_40px_-15px_rgba(220,38,38,0.25)] sm:p-8 lg:col-span-7">
+        <div className="mb-6 border-b border-zinc-800/80 pb-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-red-500">
+            Settings
+          </p>
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-50">
             Edit Profile
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-zinc-400">
             Update your profile details and photo.
           </p>
         </div>
@@ -90,8 +93,8 @@ const EditProfileForm = ({ user }) => {
           onSubmit={handleSubmit}
           className="grid grid-cols-1 gap-5 sm:grid-cols-2"
         >
-          <div className="input_field col-span-full flex items-center gap-5 rounded-xl border border-border bg-muted/30 p-4">
-            <div className="image_box flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted shadow-xs">
+          <div className="input_field col-span-full flex items-center gap-5 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4">
+            <div className="image_box flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-red-500/30 bg-zinc-900 shadow-xs">
               {profileImage ? (
                 <img
                   src={profileImage}
@@ -104,14 +107,14 @@ const EditProfileForm = ({ user }) => {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <User className="size-10 text-muted-foreground" />
+                <User className="size-10 text-zinc-600" />
               )}
             </div>
 
             <div className="space-y-2">
               <label
                 htmlFor="profileImage"
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-input bg-background px-4 py-2 text-sm font-medium text-foreground shadow-xs transition hover:bg-muted"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-red-500/30 bg-red-600/15 px-4 py-2 text-sm font-medium text-red-400 shadow-xs transition hover:border-red-500/60 hover:bg-red-600/25 hover:text-red-300"
               >
                 <Upload className="size-4" />
                 <span>{profileImage ? "Change photo" : "Upload photo"}</span>
@@ -123,7 +126,7 @@ const EditProfileForm = ({ user }) => {
                 onChange={handleImageChange}
                 className="sr-only"
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-zinc-500">
                 PNG, JPG, or WEBP. Square image works best.
               </p>
             </div>
@@ -132,7 +135,7 @@ const EditProfileForm = ({ user }) => {
           <div className="input_field space-y-1.5">
             <label
               htmlFor="firstName"
-              className="block text-sm font-medium text-foreground"
+              className="block text-sm font-medium text-zinc-300"
             >
               First Name
             </label>
@@ -149,7 +152,7 @@ const EditProfileForm = ({ user }) => {
           <div className="input_field space-y-1.5">
             <label
               htmlFor="lastName"
-              className="block text-sm font-medium text-foreground"
+              className="block text-sm font-medium text-zinc-300"
             >
               Last Name
             </label>
@@ -166,7 +169,7 @@ const EditProfileForm = ({ user }) => {
           <div className="input_field space-y-1.5">
             <label
               htmlFor="age"
-              className="block text-sm font-medium text-foreground"
+              className="block text-sm font-medium text-zinc-300"
             >
               Age
             </label>
@@ -183,7 +186,7 @@ const EditProfileForm = ({ user }) => {
           <div className="input_field space-y-1.5">
             <label
               htmlFor="gender"
-              className="block text-sm font-medium text-foreground"
+              className="block text-sm font-medium text-zinc-300"
             >
               Gender
             </label>
@@ -200,7 +203,7 @@ const EditProfileForm = ({ user }) => {
           <div className="input_field col-span-full space-y-1.5">
             <label
               htmlFor="about"
-              className="block text-sm font-medium text-foreground"
+              className="block text-sm font-medium text-zinc-300"
             >
               About
             </label>
@@ -215,22 +218,22 @@ const EditProfileForm = ({ user }) => {
           </div>
 
           {error && (
-            <div className="error_wrapper col-span-full rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-2.5 text-sm text-destructive">
+            <div className="error_wrapper col-span-full rounded-lg border border-red-500/40 bg-red-950/60 px-4 py-2.5 text-sm text-red-300">
               {error}
             </div>
           )}
 
           {success && (
-            <div className="col-span-full rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700">
+            <div className="col-span-full rounded-lg border border-emerald-500/30 bg-emerald-950/50 px-4 py-2.5 text-sm text-emerald-300">
               {success}
             </div>
           )}
 
-          <div className="save_btn col-span-full flex justify-end border-t border-border pt-4">
+          <div className="save_btn col-span-full flex justify-end border-t border-zinc-800/80 pt-4">
             <button
               type="submit"
               disabled={saving}
-              className="cursor-pointer rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition hover:bg-primary/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+              className="cursor-pointer rounded-lg bg-red-600 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_-6px_rgba(220,38,38,0.8)] transition hover:bg-red-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save Changes"}
             </button>
@@ -238,11 +241,12 @@ const EditProfileForm = ({ user }) => {
         </form>
       </div>
 
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-sm lg:sticky lg:top-6 lg:col-span-5">
-        <div className="mb-4 border-b border-border pb-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="rounded-2xl border border-red-500/20 bg-zinc-950/90 p-5 shadow-sm lg:sticky lg:top-22 lg:col-span-5">
+        <div className="mb-4 flex items-center justify-between border-b border-zinc-800/80 pb-3">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-red-500">
             Live Preview
           </h2>
+          <span className="size-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.9)]" />
         </div>
         <UserCard
           user={{
